@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Divya Darshan: AI-Powered Crowd Management for Gujarat's Sacred Temples - Somnath, Dwarka, Ambaji, Pavagadh. Ensuring Safety, Efficiency, and Spiritual Bliss.">
+    <meta name="keywords" content="temple crowd management, pilgrimage technology, AI for temples, Gujarat temples, Somnath, Dwarka, Ambaji, Pavagadh, SIH project">
+    <title>Divya Darshan - Revolutionizing Pilgrimage Experiences</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: #472828;
+            background: #fac0c0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            color: #7c6a67;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        a {
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+            color: rgb(245, 179, 179);
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 2000;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            transition: background 0.4s ease, padding 0.3s ease;
+        }
+
+        header.scrolled {
+            background: linear-gradient(135deg, rgba(78,84,200,0.98) 0%, rgba(143,148,251,0.98) 100%);
+            padding: 1rem 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.3);
+            padding: 8px 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            z-index: 3000; /* Ensure logo is above nav-links */
+            position: relative;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #ffd700;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #f1e9b6;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        /* Hamburger Menu for Mobile */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('temple.png') center/cover no-repeat fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: rgb(241, 198, 172);
+            position: relative;
+            padding-top: 120px; /* Increased to account for fixed header */
+        }
+        
+        .hero-content {
+            z-index: 10; /* Ensure content is above background */
+            max-width: 900px;
+            animation: fadeInUp 1.5s ease-out;
+            padding: 30px;
+            background: rgba(0,0,0,0.2);; /* Semi-transparent background for contrast */
+            border-radius: 15px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(199, 199, 209, 0.2);
+        }
+
+        
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 10px rgba(255, 11, 11, 0.7);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: #f86161;
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            box-shadow: 0 5px 20px rgba(255,107,107,0.4);
+            display: inline-block;
+            transition: all 0.4s ease;
+        }
+
+        .cta-button:hover {
+            background: #ff5252;
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255,107,107,0.6);
+        }
+
+        /* Section Base */
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, #4e54c8, #8f94fb);
+            border-radius: 5px;
+        }
+
+        .section-title span {
+            color: #ff6b6b;
+        }
+
+        /* Background Variations */
+        .bg-light {
+            background: rgb(216, 163, 163);
+        }
+
+        .bg-dark {
+            background: linear-gradient(135deg, #2c3e50 0%, #4e54c8 100%);
+            color: rgb(233, 188, 188);
+        }
+
+        .bg-dark h2, .bg-dark h3 {
+            color: rgb(240, 173, 173);
+        }
+
+        .bg-dark .section-title::before {
+            background: #ffd700;
+        }
+
+        /* Problem Section */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .problem-card {
+            background: rgb(238, 200, 200);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .problem-icon {
+            font-size: 4rem;
+            color: #f15b5b;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .problem-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .problem-card p {
+            font-size: 1.1rem;
+            color: #2c2a2a;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: rgba(78,84,200,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            background: rgba(78,84,200,0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #4e54c8;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        /* Solution Section */
+        .solution-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .feature-icon {
+            background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(78,84,200,0.3);
+        }
+
+        .feature-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-content p {
+            color: #555;
+        }
+
+        /* Unique Features Sub-section */
+        .unique-features {
+            margin-top: 60px;
+        }
+
+        .unique-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .unique-item {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .unique-item h4 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Demo Section */
+        .demo-container {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .demo-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .demo-mockup {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .status-board {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .status-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-label {
+            font-weight: 600;
+        }
+
+        .status-value {
+            font-weight: 600;
+            color: #4e54c8;
+        }
+
+        .phone-frame {
+            background: #333;
+            border-radius: 40px;
+            padding: 50px 25px 60px;
+            position: relative;
+            width: 320px;
+            margin: 0 auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 5px;
+            background: #222;
+            border-radius: 5px;
+        }
+
+        .app-screen {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            height: 500px;
+            overflow-y: auto;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .app-button {
+            display: block;
+            background: #4e54c8;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        /* Tech Stack */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .tech-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s ease;
+        }
+
+        .tech-card:hover {
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.05);
+        }
+
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Timeline */
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #4e54c8;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin: 50px 0;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .timeline-icon {
+            width: 10%;
+            text-align: center;
+            font-size: 2rem;
+            color: #ff6b6b;
+            z-index: 1;
+            background: white;
+            border-radius: 50%;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* FAQ Section */
+        .faq-accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: #f8f9ff;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .faq-answer {
+            padding: 20px;
+            display: none;
+            background: white;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .team-member {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            object-fit: cover;
+        }
+
+        .team-name {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            color: #555;
+        }
+
+        /* Contact Section */
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: #f9f9f9;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #4e54c8;
+            outline: none;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            background: #4e54c8;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submit-button:hover {
+            background: #3d43a6;
+            transform: translateY(-3px);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .contact-card i {
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .footer-links a:hover {
+            color: #ffd700;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.8rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #ff6b6b;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                gap: 1.5rem;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+                padding: 2rem;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .demo-container {
+                flex-direction: column;
+            }
+
+            .timeline-item, .timeline-item:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .timeline-content {
+                width: 100%;
+                margin-top: 20px;
+            }
+
+            .timeline-icon {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .timeline-line {
+                left: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section {
+                padding: 80px 0;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .problem-grid, .solution-features, .tech-grid, .team-grid {
+                gap: 30px;
+            }
+
+            .phone-frame {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <nav class="container">
+            <div class="logo"><i class="fas fa-temple"></i>Divya Darshan</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#problem">Challenges</a></li>
+                <li><a href="#solution">Solution</a></li>
+                <li><a href="#demo">Demo</a></li>
+                <li><a href="#tech">Tech Stack</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Divya Darshan: AI-Driven Crowd Management</h1>
+                <p>Transforming pilgrimages at Somnath, Dwarka, Ambaji, and Pavagadh with cutting-edge technology for safety, efficiency, and spiritual harmony. Addressing overcrowding, emergencies, and accessibility for millions of devotees.</p>
+                <a href="#solution" class="cta-button">Explore Our Solution</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">The <span>Challenges</span> We Address</h2>
+            <p class="text-center">Gujarat's iconic temples attract lakhs of pilgrims, but traditional methods fall short during peaks, leading to safety risks and poor experiences. Based on the SIH problem statement, key issues include:</p>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <i class="fas fa-clock problem-icon"></i>
+                    <h3>Overcrowding & Queue Management</h3>
+                    <p>Long waiting times, lack of real-time visibility, and bottlenecks at entries/exits cause frustration and health issues.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-exclamation-triangle problem-icon"></i>
+                    <h3>Safety & Emergency Response</h3>
+                    <p>Risks of stampedes, medical emergencies, and inadequate early warning systems in dense crowds.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-car problem-icon"></i>
+                    <h3>Traffic & Mobility Challenges</h3>
+                    <p>Congested roads, parking shortages, and inefficient vehicle flow disrupt pilgrim journeys.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-map-signs problem-icon"></i>
+                    <h3>Pilgrim Guidance & Communication</h3>
+                    <p>Limited digital tools for updates on wait times, darshan slots, or emergencies.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-cogs problem-icon"></i>
+                    <h3>Resource Optimization</h3>
+                    <p>Lack of AI for predicting peaks and deploying staff, leading to inefficiencies.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-wheelchair problem-icon"></i>
+                    <h3>Inclusivity & Accessibility</h3>
+                    <p>Inadequate support for elderly, women, children, and differently-abled devotees.</p>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">50L+</div>
+                    <div class="stat-label">Annual Visitors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4-8 hrs</div>
+                    <div class="stat-label">Peak Wait Times</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">80%</div>
+                    <div class="stat-label">Capacity Overload</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Key Temples</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="section">
+        <div class="container">
+            <h2 class="section-title">Our <span>Unique</span> Solution</h2>
+            <p class="text-center">Divya Darshan is a scalable, cost-effective platform aligning with SIH requirements, using AI/ML, IoT, and community engagement for seamless pilgrimages.</p>
+            <div class="solution-features">
+                <div class="feature">
+                    <i class="fas fa-brain feature-icon"></i>
+                    <div class="feature-content">
+                        <h3>AI/ML Crowd Prediction</h3>
+                        <p>Forecasts surges using historical data, weather, holidays, and festival calendars for proactive planning.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-ticket-alt feature-icon"></i>
+                    <div class="feature-content">
+                        <h3>Smart Queue & Ticketing</h3>
+                        <p>Virtual queues, digital passes, and real-time updates via apps/kiosks to minimize waiting.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-camera feature-icon"></i>
+                    <div class="feature-content">
+                        <h3>IoT Surveillance</h3>
+                        <p>Sensors, CCTV with AI analytics, and drones for density monitoring and alerts.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-ambulance feature-icon"></i>
+                    <div class="feature-content">
+                        <h3>Emergency Solutions</h3>
+                        <p>Panic detection, smart barricades, and AI alerts for quick first responder action.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-map-marked-alt feature-icon"></i>
+                    <div class="feature-content">
+                        <h3>Traffic Management</h3>
+                        <p>Parking guidance, shuttle coordination, and dynamic traffic systems with police integration.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-mobile-alt feature-icon"></i>
+                    <div class="feature-content">
+                        <h3>Pilgrim Engagement</h3>
+                        <p>Multilingual apps with wait times, routes, facilities, and emergency contacts.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-universal-access feature-icon"></i>
+                    <div class="feature-content">
+                        <h3>Accessibility Features</h3>
+                        <p>Navigation aid and priority services for elderly and differently-abled.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="unique-features">
+                <h3 class="text-center" style="font-size: 2rem; margin: 4rem 0 2rem;">What Makes Divya Darshan Unique</h3>
+                <ul class="unique-list">
+                    <li class="unique-item">
+                        <h4>Biometric Integration</h4>
+                        <p>Seamless facial recognition for entry and family linking to prevent lost children.</p>
+                    </li>
+                    <li class="unique-item">
+                        <h4>Community-Sourced Alerts</h4>
+                        <p>Pilgrims report issues in real-time, verified by AI, like a Waze for temples.</p>
+                    </li>
+                    <li class="unique-item">
+                        <h4>Adaptive Layouts</h4>
+                        <p>Dynamic path adjustments based on crowd flow using IoT barricades.</p>
+                    </li>
+                    <li class="unique-item">
+                        <h4>Cultural Sensitivity</h4>
+                        <p>Incorporates Muhurta timings and regional dialects for a respectful experience.</p>
+                    </li>
+                    <li class="unique-item">
+                        <h4>Offline Edge AI</h4>
+                        <p>Works in remote areas like Pavagadh with low-cost devices.</p>
+                    </li>
+                    <li class="unique-item">
+                        <h4>Blockchain Ticketing</h4>
+                        <p>Tamper-proof passes to eliminate black-marketing.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Live <span>Demo</span> Experience</h2>
+            <p class="text-center">See Divya Darshan in action with simulated real-time data for temple staff and pilgrims.</p>
+            <div class="demo-container">
+                <div class="demo-text">
+                    <h3>Staff Dashboard Preview</h3>
+                    <p>Monitor crowd levels, receive alerts, and optimize resources dynamically.</p>
+                    <div class="status-board">
+                        <div class="status-item">
+                            <span class="status-label">Current Crowd</span>
+                            <span class="status-value" id="demo-crowd">5,200 (75% Capacity)</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Wait Time</span>
+                            <span class="status-value" id="demo-wait">45 minutes</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Active Alerts</span>
+                            <span class="status-value" id="demo-alerts">2 (Medical, Lost Child)</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Parking Availability</span>
+                            <span class="status-value" id="demo-parking">120 spots</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Predicted Surge</span>
+                            <span class="status-value" id="demo-surge">In 2 hours</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-mockup">
+                    <h3>Pilgrim App Preview</h3>
+                    <div class="phone-frame">
+                        <div class="app-screen">
+                            <div class="app-header">
+                                <i class="fas fa-temple" style="font-size: 2rem; color: #4e54c8;"></i>
+                                <h4>Divya Darshan</h4>
+                            </div>
+                            <p><strong>Temple:</strong> Somnath</p>
+                            <p><strong>Your Position:</strong> #312</p>
+                            <p><strong>Estimated Wait:</strong> 45 min</p>
+                            <p><strong>Next Muhurta:</strong> 3:30 PM</p>
+                            <a class="app-button">Scan Face for Entry</a>
+                            <a class="app-button" style="background: #ff6b6b;">Emergency Alert</a>
+                            <p style="text-align: center; font-size: 0.9rem; margin-top: 20px;">Available in Gujarati, Hindi, English</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="tech" class="section bg-dark">
+        <div class="container">
+            <h2 class="section-title">Our <span>Technology</span> Stack</h2>
+            <p class="text-center" style="color: #ddd;">Built with robust, scalable technologies to handle millions of pilgrims securely.</p>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <i class="fas fa-robot tech-icon"></i>
+                    <h3>AI/ML Frameworks</h3>
+                    <p>TensorFlow, Scikit-learn, LSTM models for predictions; OpenCV for computer vision.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-mobile-alt tech-icon"></i>
+                    <h3>App Development</h3>
+                    <p>React Native for cross-platform mobile app; React.js for web dashboards.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-microchip tech-icon"></i>
+                    <h3>IoT & Hardware</h3>
+                    <p>Raspberry Pi, Arduino sensors, drones for real-time data collection.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-link tech-icon"></i>
+                    <h3>Blockchain</h3>
+                    <p>Ethereum smart contracts for secure, tamper-proof ticketing.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-cloud tech-icon"></i>
+                    <h3>Cloud Infrastructure</h3>
+                    <p>AWS EC2, S3, Firebase for real-time databases and scaling.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-shield-alt tech-icon"></i>
+                    <h3>Security & Privacy</h3>
+                    <p>End-to-end encryption, GDPR compliance, anonymized biometrics.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-language tech-icon"></i>
+                    <h3>Multilingual Support</h3>
+                    <p>Google Translate API integrated for regional languages.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-map tech-icon"></i>
+                    <h3>Mapping & AR</h3>
+                    <p>Google Maps API for navigation, ARCore for augmented guidance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="section">
+        <div class="container">
+            <h2 class="section-title">Implementation <span>Timeline</span></h2>
+            <p class="text-center">A phased approach for rapid deployment and scaling across Gujarat's temples.</p>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Phase 1: Research & MVP (Months 1-2)</h3>
+                        <p>Analyze problems, build core features like crowd counting and app prototype. Test at one temple.</p>
+                    </div>
+                    <div class="timeline-icon"><i class="fas fa-lightbulb"></i></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Phase 2: Development & Testing (Months 3-4)</h3>
+                        <p>Integrate AI predictions, biometrics, and alerts. Pilot during small festivals for feedback.</p>
+                    </div>
+                    <div class="timeline-icon"><i class="fas fa-code"></i></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Phase 3: Enhancement (Months 5-6)</h3>
+                        <p>Add community alerts, traffic management, and accessibility features. Multi-site integration.</p>
+                    </div>
+                    <div class="timeline-icon"><i class="fas fa-tools"></i></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Phase 4: Full Rollout (Months 7-8)</h3>
+                        <p>Deploy across all four temples. Train staff and volunteers.</p>
+                    </div>
+                    <div class="timeline-icon"><i class="fas fa-rocket"></i></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Phase 5: Optimization & Expansion (Months 9-12)</h3>
+                        <p>Refine with data analytics, add AR, prepare for national scale.</p>
+                    </div>
+                    <div class="timeline-icon"><i class="fas fa-globe"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <div class="faq-question">How does Divya Darshan predict crowds? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Using AI models that analyze historical data, weather, festivals, and real-time inputs for accurate forecasts.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Is the system privacy-friendly? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Yes, biometrics are anonymized and deleted post-use, with full GDPR compliance.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What about non-smartphone users? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">SMS alerts, voice calls, kiosks, and LED boards ensure inclusivity.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How scalable is it? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Designed for pan-India rollout, with cloud auto-scaling for peaks.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Integration with authorities? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Direct links to police, medical, and temple admin for coordinated response.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Cost-effectiveness? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Uses low-cost IoT and open-source tools, minimizing deployment expenses.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How does it handle offline areas? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Edge AI processes data locally, syncing when connectivity is available.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What ensures cultural sensitivity? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Incorporates Muhurta timings and regional dialects for a respectful experience.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section">
+        <div class="container">
+            <h2 class="section-title">Our <span>Team</span></h2>
+            <p class="text-center">A dedicated group of innovators for SIH, blending tech expertise with cultural understanding.</p>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://via.placeholder.com/150?text=Amit+Patel" alt="Ajay" class="team-photo">
+                    <h3 class="team-name">Ajay Bibrale</h3>
+                    <p class="team-role">AI Specialist</p>
+                    <p class="team-bio">Leads ML model development for crowd prediction and analytics.</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://via.placeholder.com/150?text=Priya+Sharma" alt="Pratiksha" class="team-photo">
+                    <h3 class="team-name">Pratiksha Dhole</h3>
+                    <p class="team-role">App Developer</p>
+                    <p class="team-bio">Designs user-friendly mobile and web interfaces.</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://via.placeholder.com/150?text=Raj+Kumar" alt="Hadiya" class="team-photo">
+                    <h3 class="team-name">Hadiya Chilwan </h3>
+                    <p class="team-role">IoT Engineer</p>
+                    <p class="team-bio">Handles sensor integration and hardware deployment.</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://via.placeholder.com/150?text=Neha+Desai" alt="Pravin" class="team-photo">
+                    <h3 class="team-name">Pravin Zanjure </h3>
+                    <p class="team-role">UX Designer</p>
+                    <p class="team-bio">Ensures inclusivity and cultural sensitivity in design.</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://via.placeholder.com/150?text=Vikram+Singh" alt="Kumar" class="team-photo">
+                    <h3 class="team-name">Kumar Kashid</h3>
+                    <p class="team-role">Blockchain Expert</p>
+                    <p class="team-bio">Implements secure ticketing with Ethereum smart contracts.</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://via.placeholder.com/150?text=Anjali+Mehta" alt="Vijay" class="team-photo">
+                    <h3 class="team-name">Vijaysinh Bhosale</h3>
+                    <p class="team-role">Project Manager</p>
+                    <p class="team-bio">Coordinates development and stakeholder engagement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-dark">
+        <div class="container">
+            <h2 class="section-title">Get in <span>Touch</span></h2>
+            <p class="text-center" style="color: #ddd;">We're here to discuss how Divya Darshan can enhance your pilgrimage management. Reach out!</p>
+            <form class="contact-form" id="contact-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="temple">Temple of Interest</label>
+                    <select id="temple" name="temple" required>
+                        <option value="" disabled selected>Select a temple</option>
+                        <option value="Somnath">Somnath</option>
+                        <option value="Dwarka">Dwarka</option>
+                        <option value="Ambaji">Ambaji</option>
+                        <option value="Pavagadh">Pavagadh</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" placeholder="Enter subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" placeholder="Describe your query or feedback" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">Submit Query</button>
+            </form>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>contact@divyadarshan.in</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone</h3>
+                    <p>+91 98765 43210</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Address</h3>
+                    <p>GUJCOST, Dept of Science & Technology, Gandhinagar, Gujarat</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Website</h3>
+                    <p><a href="#" style="color: #ffd700;">www.divyadarshan.in</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <ul class="footer-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#problem">Challenges</a></li>
+                <li><a href="#solution">Solution</a></li>
+                <li><a href="#demo">Demo</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">&copy; 2025 Divya Darshan Team | SIH Project | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            hamburger.querySelectorAll('span').forEach(span => {
+                span.classList.toggle('active');
+            });
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            document.querySelector('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Smooth Scrolling for Navigation
+        // Smooth Scrolling for Navigation and CTA Button with Slide-Up Effect
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation(); // Prevent event bubbling issues
+                const targetId = anchor.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                    // Smooth slide-up animation
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    // Add temporary animation class to hero-content for slide-up effect
+                    const heroContent = document.querySelector('.hero-content');
+                    heroContent.style.transition = 'transform 0.8s ease-out, opacity 0.8s ease-out';
+                    heroContent.style.transform = 'translateY(-20px)';
+                    heroContent.style.opacity = '0';
+                    setTimeout(() => {
+                        heroContent.style.transform = 'translateY(0)';
+                        heroContent.style.opacity = '1';
+                    }, 800); // Reset after animation
+                    // Close mobile menu if open
+                    const navLinks = document.querySelector('.nav-links');
+                    const hamburger = document.querySelector('.hamburger');
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        hamburger.classList.remove('active');
+                        hamburger.querySelectorAll('span').forEach(span => {
+                            span.classList.remove('active');
+                        });
+                    }
+                }
+            });
+        });
+
+        // Demo Dynamic Updates
+        const demoElements = {
+            crowd: document.getElementById('demo-crowd'),
+            wait: document.getElementById('demo-wait'),
+            alerts: document.getElementById('demo-alerts'),
+            parking: document.getElementById('demo-parking'),
+            surge: document.getElementById('demo-surge')
+        };
+
+        function updateDemo() {
+            const crowds = ['3,500 (50%)', '5,200 (75%)', '8,000 (95%)'];
+            const waits = ['30 minutes', '45 minutes', '60 minutes'];
+            const alertsCount = Math.floor(Math.random() * 4);
+            const alertTypes = ['None', 'Medical', 'Lost Child', 'Crowd Surge', 'Traffic Block'];
+            const parkings = ['200 spots', '120 spots', '50 spots'];
+            const surges = ['In 1 hour', 'In 2 hours', 'In 3 hours'];
+
+            const index = Math.floor(Math.random() * 3);
+            demoElements.crowd.textContent = crowds[index];
+            demoElements.wait.textContent = waits[index];
+            demoElements.alerts.textContent = alertsCount > 0 ? `${alertsCount} (${alertTypes[Math.floor(Math.random() * alertTypes.length)]})` : 'None';
+            demoElements.parking.textContent = parkings[index];
+            demoElements.surge.textContent = surges[index];
+        }
+
+        setInterval(updateDemo, 5000);
+        updateDemo();
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                const parent = item.parentElement;
+                const isActive = parent.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(faq => faq.classList.remove('active'));
+                if (!isActive) {
+                    parent.classList.add('active');
+                }
+            });
+        });
+
+        // Form Validation and Submission
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const formData = new FormData(contactForm);
+            const name = formData.get('name').trim();
+            const email = formData.get('email').trim();
+            const temple = formData.get('temple');
+            const subject = formData.get('subject').trim();
+            const message = formData.get('message').trim();
+
+            if (name.length < 2) {
+                alert('Name must be at least 2 characters long.');
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            if (!temple) {
+                alert('Please select a temple.');
+                return;
+            }
+            if (subject.length < 5) {
+                alert('Subject must be at least 5 characters long.');
+                return;
+            }
+            if (message.length < 10) {
+                alert('Message must be at least 10 characters long.');
+                return;
+            }
+
+            // Mock submission
+            alert(`Thank you, ${name}! Your query about ${temple} has been received. We'll respond to ${email} soon.`);
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
